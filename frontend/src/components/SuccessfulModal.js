@@ -12,8 +12,10 @@ const SuccessfullModal = ({ open }) => {
   return (
     <Modal open={open}>
       <div className="w-full text-left flex flex-col">
-        <h1 className="text-2xl font-bold bg-green-900/80 p-2">{data.title}</h1>
-        <p className="p-2 pb-8">{data.message}</p>
+        <h1 className="text-2xl font-bold bg-green-900/80 p-2">
+          {data?.title}
+        </h1>
+        <p className="p-2 pb-8">{data?.message}</p>
       </div>
     </Modal>
   );

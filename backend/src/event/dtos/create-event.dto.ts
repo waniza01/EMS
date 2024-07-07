@@ -1,3 +1,4 @@
+import { Type } from "class-transformer";
 import {
   IsArray,
   IsDate,
@@ -5,13 +6,16 @@ import {
   IsNotEmptyObject,
   IsNumber,
   IsObject,
+  IsOptional,
   IsString,
-} from 'class-validator';
-import { FoodEquipment } from 'src/GlobalTypes/Food_Equipment';
-import { Venue } from 'src/GlobalTypes/Venue';
-import { Equipment } from 'src/schemas/equipment.schema';
-import { Food } from 'src/schemas/food.schema';
-import { CreateVenueDto } from 'src/venue/dtos/create-venue.dto';
+  ValidateNested,
+} from "class-validator";
+import { FoodEquipment } from "src/GlobalTypes/Food_Equipment";
+import { Venue } from "src/GlobalTypes/Venue";
+import { Equipment } from "src/schemas/equipment.schema";
+import { Food } from "src/schemas/food.schema";
+// import { Venue } from "src/schemas/venue.schema";
+import { CreateVenueDto } from "src/venue/dtos/create-venue.dto";
 
 export class CreateEventDto {
   @IsString()
@@ -46,5 +50,6 @@ export class CreateEventDto {
   @IsNotEmpty()
   equipments: Array<FoodEquipment>;
 
+  @IsOptional()
   user: Object;
 }

@@ -23,10 +23,10 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-import { CreateFoodDto } from './dtos/create-food.dto';
-import { Food } from 'src/schemas/food.schema';
-import { Model } from 'mongoose';
-import { UpdateFoodDto } from './dtos/update-food.dto';
+import { CreateFoodDto } from "./dtos/create-food.dto";
+import { Food } from "src/schemas/food.schema";
+import { Model } from "mongoose";
+import { UpdateFoodDto } from "./dtos/update-food.dto";
 export declare class FoodService {
     private foodModel;
     constructor(foodModel: Model<Food>);
@@ -36,7 +36,9 @@ export declare class FoodService {
     delete(id: string): import("mongoose").Query<import("mongodb").DeleteResult, import("mongoose").Document<unknown, {}, Food> & Food & {
         _id: import("mongoose").Types.ObjectId;
     }, {}, Food, "deleteOne">;
-    update(id: string, data: UpdateFoodDto, file: Express.Multer.File): Promise<import("mongoose").UpdateWriteOpResult>;
+    update(id: string, data: UpdateFoodDto, file: Express.Multer.File): Promise<import("mongoose").Document<unknown, {}, Food> & Food & {
+        _id: import("mongoose").Types.ObjectId;
+    }>;
     getAll(): import("mongoose").Query<(import("mongoose").Document<unknown, {}, Food> & Food & {
         _id: import("mongoose").Types.ObjectId;
     })[], import("mongoose").Document<unknown, {}, Food> & Food & {

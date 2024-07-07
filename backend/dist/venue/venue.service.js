@@ -43,7 +43,9 @@ let VenueService = class VenueService {
         if (image.name) {
             updateData = { ...updateData, image };
         }
-        return this.venueModel.updateOne({ _id: id }, updateData, { new: true });
+        return this.venueModel.findOneAndUpdate({ _id: id }, updateData, {
+            new: true,
+        });
     }
     getAll() {
         return this.venueModel.find();

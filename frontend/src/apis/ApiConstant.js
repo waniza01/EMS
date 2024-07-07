@@ -4,5 +4,8 @@ export const API_CONSTANTS = {
   LOGIN: "auth/signin",
   SIGNUP: "auth/signup",
 
-  ADD_FOOD: "food/",
+  FOOD: "food/",
+  EQUIPMENT: "equipment/",
+  VENUE: "venue/",
+  EVENT: "event/",
 };

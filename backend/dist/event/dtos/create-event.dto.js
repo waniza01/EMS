@@ -54,4 +54,8 @@ __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", Array)
 ], CreateEventDto.prototype, "equipments", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], CreateEventDto.prototype, "user", void 0);
 //# sourceMappingURL=create-event.dto.js.map

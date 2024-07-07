@@ -24,9 +24,9 @@
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose" />
 /// <reference types="mongoose/types/inferschematype" />
-import { VenueService } from './venue.service';
-import { CreateVenueDto } from './dtos/create-venue.dto';
-import { UpdateVenueDto } from './dtos/update-venue.dto';
+import { VenueService } from "./venue.service";
+import { CreateVenueDto } from "./dtos/create-venue.dto";
+import { UpdateVenueDto } from "./dtos/update-venue.dto";
 export declare class VenueController {
     private readonly vs;
     constructor(vs: VenueService);
@@ -39,7 +39,9 @@ export declare class VenueController {
         _id: import("mongoose").Types.ObjectId;
     }, {}, import("../schemas/venue.schema").Venue, "find">;
     getById(id: string): Promise<import("../schemas/venue.schema").Venue>;
-    update(id: string, body: UpdateVenueDto, file: Express.Multer.File): Promise<import("mongoose").UpdateWriteOpResult>;
+    update(id: string, body: UpdateVenueDto, file: Express.Multer.File): Promise<import("mongoose").Document<unknown, {}, import("../schemas/venue.schema").Venue> & import("../schemas/venue.schema").Venue & {
+        _id: import("mongoose").Types.ObjectId;
+    }>;
     delete(id: string): import("mongoose").Query<import("mongodb").DeleteResult, import("mongoose").Document<unknown, {}, import("../schemas/venue.schema").Venue> & import("../schemas/venue.schema").Venue & {
         _id: import("mongoose").Types.ObjectId;
     }, {}, import("../schemas/venue.schema").Venue, "deleteOne">;

@@ -29,3 +29,24 @@ export const validateContact = (contactNo) => {
     return "Contactshould be 10 digit.";
   }
 };
+
+export const validateEvent = (data, setError) => {
+  setError((prevError) => {
+    return {
+      ...prevError,
+      date: !data?.date ? "Date is Required" : "",
+      guests: !data?.guests ? "No of Guests is required" : "",
+      foods:
+        !data?.foods || data?.foods.length === 0 ? "Foods are requireds" : "",
+      equipments:
+        !data?.equipments || data?.equipments.length === 0
+          ? "Equipments are requireds"
+          : "",
+      type: !data?.type ? "Event Type is Required" : "",
+      venue: !data?.venue ? "Venue is Required" : "",
+      venueType: !data?.venueType ? "Venue Type is Required" : "",
+    };
+  });
+
+  return;
+};

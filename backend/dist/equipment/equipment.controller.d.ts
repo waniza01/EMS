@@ -39,7 +39,9 @@ export declare class EquipmentController {
         _id: import("mongoose").Types.ObjectId;
     }, {}, import("../schemas/equipment.schema").Equipment, "find">;
     getById(id: string): Promise<import("../schemas/equipment.schema").Equipment>;
-    update(id: string, body: UpdateEquipmentDto, file: Express.Multer.File): Promise<import("mongoose").UpdateWriteOpResult>;
+    update(id: string, body: UpdateEquipmentDto, file: Express.Multer.File): Promise<import("mongoose").Document<unknown, {}, import("../schemas/equipment.schema").Equipment> & import("../schemas/equipment.schema").Equipment & {
+        _id: import("mongoose").Types.ObjectId;
+    }>;
     delete(id: string): import("mongoose").Query<import("mongodb").DeleteResult, import("mongoose").Document<unknown, {}, import("../schemas/equipment.schema").Equipment> & import("../schemas/equipment.schema").Equipment & {
         _id: import("mongoose").Types.ObjectId;
     }, {}, import("../schemas/equipment.schema").Equipment, "deleteOne">;

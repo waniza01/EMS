@@ -20,8 +20,8 @@ let AuthGuard = class AuthGuard {
     canActivate(context) {
         const request = context.switchToHttp().getRequest();
         let user;
-        const token = request?.headers.authorization?.split(' ')[1];
-        (0, jsonwebtoken_1.verify)(token, this.cs.get('SECRET_KEY'), (err, data) => {
+        const token = request?.headers.authorization?.split(" ")[1];
+        (0, jsonwebtoken_1.verify)(token, this.cs.get("SECRET_KEY"), (err, data) => {
             if (data) {
                 user = data;
             }

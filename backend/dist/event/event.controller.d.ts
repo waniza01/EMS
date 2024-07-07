@@ -23,13 +23,12 @@
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose" />
 /// <reference types="mongoose/types/inferschematype" />
-import { EventService } from './event.service';
-import { CreateEventDto } from './dtos/create-event.dto';
-import { MyRequest } from 'src/GlobalTypes/Request';
+import { EventService } from "./event.service";
+import { MyRequest } from "src/GlobalTypes/Request";
 export declare class EventController {
     private eventService;
     constructor(eventService: EventService);
-    add(body: CreateEventDto, request: MyRequest): Promise<import("mongoose").Document<unknown, {}, Event> & Event & {
+    add(request: MyRequest): Promise<import("mongoose").Document<unknown, {}, Event> & Event & {
         _id: import("mongoose").Types.ObjectId;
     }>;
     getAll(request: MyRequest): import("mongoose").Query<(import("mongoose").Document<unknown, {}, Event> & Event & {

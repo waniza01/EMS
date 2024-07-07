@@ -1,5 +1,5 @@
-import { Prop, Schema, SchemaFactory, raw } from '@nestjs/mongoose';
-import { Venue } from './venue.schema';
+import { Prop, Schema, SchemaFactory, raw } from "@nestjs/mongoose";
+import { Venue } from "./venue.schema";
 
 @Schema()
 export class Event {
@@ -24,29 +24,35 @@ export class Event {
   @Prop({ required: true })
   totalCost: Number;
 
-  @Prop({
-    type: [
-      raw({
-        _id: { type: String },
-        name: { type: String },
-        cost: { type: Number },
-      }),
-    ],
-    required: true,
-  })
-  foods: Record<string, any>;
+  @Prop({ type: Array, required: true })
+  foods: Record<string, any>[];
 
-  @Prop({
-    type: [
-      raw({
-        _id: { type: String },
-        name: { type: String },
-        cost: { type: Number },
-      }),
-    ],
-    required: true,
-  })
-  equipments: Record<string, any>;
+  @Prop({ type: Array, required: true })
+  equipments: Record<string, any>[];
+
+  // @Prop({
+  //   type: [
+  //     raw({
+  //       _id: { type: String },
+  //       name: { type: String },
+  //       cost: { type: Number },
+  //     }),
+  //   ],
+  //   required: true,
+  // })
+  // foods: Record<string, any>;
+
+  // @Prop({
+  //   type: [
+  //     raw({
+  //       _id: { type: String },
+  //       name: { type: String },
+  //       cost: { type: Number },
+  //     }),
+  //   ],
+  //   required: true,
+  // })
+  // equipments: Record<string, any>;
 
   @Prop({
     type: raw({

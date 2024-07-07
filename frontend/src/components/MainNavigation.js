@@ -3,6 +3,7 @@ import { NavLink } from "react-router-dom";
 
 const MainNavigation = ({ children }) => {
   const isAuthenticate = useSelector((state) => state.auth.isLogin);
+
   const cssNavBar = "text-xl text-stone-100 font-semibold hover:text-stone-300";
   const activeCss = "text-stone-300 underline";
   return (
@@ -52,16 +53,16 @@ const MainNavigation = ({ children }) => {
                   Equipment
                 </NavLink>
               </li>
-              {/* <li className={cssNavBar}>
+              <li className={cssNavBar}>
                 <NavLink
                   className={({ isActive }) =>
                     isActive ? activeCss : undefined
                   }
-                  to="/viewBookings"
+                  to="/event"
                 >
-                  Bookings
+                  Event
                 </NavLink>
-              </li> */}
+              </li>
               <li className={cssNavBar}>
                 <NavLink
                   className={({ isActive }) =>

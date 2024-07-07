@@ -9,23 +9,23 @@ const Signup = () => {
   const dispatch = useDispatch(ModalActions);
 
   const SignUpHandler = async (data) => {
-    const resData = await API_HANDLER.SIGNUP(data);
+    const resData = await API_HANDLER.AUTH.SIGNUP(data);
     if (resData.error) {
-      dispatch(ModalActions.openErrorModal());
       dispatch(
-        ModalActions.setErrorMessage(
+        ModalActions.openErrorModal(
           resData.error?.response?.data?.message || resData.error?.message
         )
       );
+
       return;
     }
-    dispatch(ModalActions.openSuccessfulModal());
     dispatch(
-      ModalActions.setSuccessfulMessage({
+      ModalActions.openSuccessfulModal({
         title: "Registered!!",
         message: "You have registered Successfully..",
       })
     );
+
     navigate("/signin");
   };
   return <SignupForm signUpHandler={SignUpHandler} />;

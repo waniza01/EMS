@@ -9,6 +9,7 @@ import Equipment from "../pages/Equipment";
 import Logout from "../pages/Logout";
 import ViewBookings from "../pages/ViewBooking";
 import { isLoggedIn } from "../util/helperFunction";
+import Event from "../pages/event";
 
 export const router = createBrowserRouter([
   {
@@ -27,6 +28,7 @@ export const router = createBrowserRouter([
           { path: "equipment", element: <Equipment /> },
           { path: "logout", element: <Logout /> },
           { path: "viewBookings", element: <ViewBookings /> },
+          { path: "event", element: <Event /> },
         ],
       },
     ],

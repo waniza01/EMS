@@ -25,20 +25,19 @@ let EventService = class EventService {
     async add(data, userId) {
         const previousEvent = await this.eventModel.findOne({
             date: data.date,
-            'venue._id': data.venue._id,
+            "venue._id": data.venue._id,
         });
         if (previousEvent) {
-            throw new common_1.BadRequestException('Venue is already booked at this date');
+            throw new common_1.BadRequestException("Venue is already booked at this date");
         }
         const user = await this.userService.getById(userId);
-        data.user = user;
+        data.user = { _id: user._id, name: user.name };
         return this.eventModel.create(data);
     }
     getAll(userID, role) {
-        console.log(userID, '\n', role);
         let filterObject = {};
-        if (role !== 'admin') {
-            filterObject = { 'user._id': userID };
+        if (role !== "admin") {
+            filterObject = { "user._id": userID };
         }
         return this.eventModel.find(filterObject);
     }

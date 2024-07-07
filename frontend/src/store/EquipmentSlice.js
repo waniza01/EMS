@@ -1,8 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { addItem, removeItem, setItem } from "./commonMethods";
-import { EQUIPMENT_DATA } from "../data/EquipmentData";
 
-const initialState = { items: EQUIPMENT_DATA, item: {} };
+const initialState = { items: [], item: {} };
 const equipmentSlice = createSlice({
   name: "equipment",
   initialState,
@@ -17,6 +16,9 @@ const equipmentSlice = createSlice({
 
     setEquipmentItem(state, action) {
       state.item = setItem(state.items, action.payload);
+    },
+    setEquipments(state, action) {
+      state.items = action.payload;
     },
   },
 });

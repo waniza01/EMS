@@ -45,7 +45,7 @@ let VenueController = class VenueController {
 exports.VenueController = VenueController;
 __decorate([
     (0, common_1.UseGuards)(AdminGuard_1.AdminGuard),
-    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('image')),
+    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)("image")),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
     __param(1, (0, common_1.UploadedFile)()),
@@ -54,23 +54,23 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], VenueController.prototype, "add", null);
 __decorate([
-    (0, common_1.Get)('/'),
+    (0, common_1.Get)("/"),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)
 ], VenueController.prototype, "getAll", null);
 __decorate([
-    (0, common_1.Get)('/:id'),
-    __param(0, (0, common_1.Param)('id')),
+    (0, common_1.Get)("/:id"),
+    __param(0, (0, common_1.Param)("id")),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], VenueController.prototype, "getById", null);
 __decorate([
     (0, common_1.UseGuards)(AdminGuard_1.AdminGuard),
-    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('image')),
-    (0, common_1.Patch)('/:id'),
-    __param(0, (0, common_1.Param)('id')),
+    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)("image")),
+    (0, common_1.Patch)("/:id"),
+    __param(0, (0, common_1.Param)("id")),
     __param(1, (0, common_1.Body)()),
     __param(2, (0, common_1.UploadedFile)()),
     __metadata("design:type", Function),
@@ -79,14 +79,14 @@ __decorate([
 ], VenueController.prototype, "update", null);
 __decorate([
     (0, common_1.UseGuards)(AdminGuard_1.AdminGuard),
-    (0, common_1.Delete)('/:id'),
-    __param(0, (0, common_1.Param)('id')),
+    (0, common_1.Delete)("/:id"),
+    __param(0, (0, common_1.Param)("id")),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], VenueController.prototype, "delete", null);
 exports.VenueController = VenueController = __decorate([
-    (0, common_1.Controller)('venue'),
+    (0, common_1.Controller)("venue"),
     (0, common_1.UseGuards)(AuthGuard_1.AuthGuard),
     __metadata("design:paramtypes", [venue_service_1.VenueService])
 ], VenueController);

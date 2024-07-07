@@ -22,14 +22,13 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-import { Model } from 'mongoose';
-import { CreateEventDto } from './dtos/create-event.dto';
-import { UsersService } from 'src/users/users.service';
+import { Model } from "mongoose";
+import { UsersService } from "src/users/users.service";
 export declare class EventService {
     private eventModel;
     private userService;
     constructor(eventModel: Model<Event>, userService: UsersService);
-    add(data: CreateEventDto, userId: String): Promise<import("mongoose").Document<unknown, {}, Event> & Event & {
+    add(data: any, userId: String): Promise<import("mongoose").Document<unknown, {}, Event> & Event & {
         _id: import("mongoose").Types.ObjectId;
     }>;
     getAll(userID?: String, role?: String): import("mongoose").Query<(import("mongoose").Document<unknown, {}, Event> & Event & {

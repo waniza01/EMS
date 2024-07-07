@@ -27,7 +27,6 @@ let FoodController = class FoodController {
     }
     add(body, file) {
         (0, validation_1.isFile)(file);
-        console.log(body);
         return this.fs.add(body, file);
     }
     getAll() {
@@ -46,7 +45,7 @@ let FoodController = class FoodController {
 exports.FoodController = FoodController;
 __decorate([
     (0, common_1.UseGuards)(AdminGuard_1.AdminGuard),
-    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('image')),
+    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)("image")),
     (0, common_1.Post)(),
     __param(0, (0, common_1.Body)()),
     __param(1, (0, common_1.UploadedFile)()),
@@ -55,23 +54,23 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], FoodController.prototype, "add", null);
 __decorate([
-    (0, common_1.Get)('/'),
+    (0, common_1.Get)("/"),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)
 ], FoodController.prototype, "getAll", null);
 __decorate([
-    (0, common_1.Get)('/:id'),
-    __param(0, (0, common_1.Param)('id')),
+    (0, common_1.Get)("/:id"),
+    __param(0, (0, common_1.Param)("id")),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], FoodController.prototype, "getById", null);
 __decorate([
     (0, common_1.UseGuards)(AdminGuard_1.AdminGuard),
-    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('image')),
-    (0, common_1.Patch)('/:id'),
-    __param(0, (0, common_1.Param)('id')),
+    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)("image")),
+    (0, common_1.Patch)("/:id"),
+    __param(0, (0, common_1.Param)("id")),
     __param(1, (0, common_1.Body)()),
     __param(2, (0, common_1.UploadedFile)()),
     __metadata("design:type", Function),
@@ -80,14 +79,14 @@ __decorate([
 ], FoodController.prototype, "update", null);
 __decorate([
     (0, common_1.UseGuards)(AdminGuard_1.AdminGuard),
-    (0, common_1.Delete)('/:id'),
-    __param(0, (0, common_1.Param)('id')),
+    (0, common_1.Delete)("/:id"),
+    __param(0, (0, common_1.Param)("id")),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], FoodController.prototype, "delete", null);
 exports.FoodController = FoodController = __decorate([
-    (0, common_1.Controller)('food'),
+    (0, common_1.Controller)("food"),
     (0, common_1.UseGuards)(AuthGuard_1.AuthGuard),
     __metadata("design:paramtypes", [food_service_1.FoodService])
 ], FoodController);

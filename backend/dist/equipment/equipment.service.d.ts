@@ -23,10 +23,10 @@
 /// <reference types="mongoose/types/validation" />
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose/types/inferschematype" />
-import { Model } from 'mongoose';
-import { Equipment } from 'src/schemas/equipment.schema';
-import { CreateEquipmentDto } from './dtos/create-equipment.dto';
-import { UpdateEquipmentDto } from './dtos/update-equipment.dto';
+import { Model } from "mongoose";
+import { Equipment } from "src/schemas/equipment.schema";
+import { CreateEquipmentDto } from "./dtos/create-equipment.dto";
+import { UpdateEquipmentDto } from "./dtos/update-equipment.dto";
 export declare class EquipmentService {
     private equipModel;
     constructor(equipModel: Model<Equipment>);
@@ -36,7 +36,9 @@ export declare class EquipmentService {
     delete(id: string): import("mongoose").Query<import("mongodb").DeleteResult, import("mongoose").Document<unknown, {}, Equipment> & Equipment & {
         _id: import("mongoose").Types.ObjectId;
     }, {}, Equipment, "deleteOne">;
-    update(id: string, data: UpdateEquipmentDto, file: Express.Multer.File): Promise<import("mongoose").UpdateWriteOpResult>;
+    update(id: string, data: UpdateEquipmentDto, file: Express.Multer.File): Promise<import("mongoose").Document<unknown, {}, Equipment> & Equipment & {
+        _id: import("mongoose").Types.ObjectId;
+    }>;
     getAll(): import("mongoose").Query<(import("mongoose").Document<unknown, {}, Equipment> & Equipment & {
         _id: import("mongoose").Types.ObjectId;
     })[], import("mongoose").Document<unknown, {}, Equipment> & Equipment & {

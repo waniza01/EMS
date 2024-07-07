@@ -10,29 +10,31 @@ const ModalSlice = createSlice({
   initialState,
   name: "Modal",
   reducers: {
-    openErrorModal(state) {
+    openErrorModal(state, action) {
       state.errorModal = true;
+      state.errorMessage = action.payload;
     },
 
     closeErrorModal(state) {
       state.errorModal = false;
     },
 
-    setErrorMessage(state, action) {
-      state.errorMessage = action.payload;
-    },
+    // setErrorMessage(state, action) {
 
-    openSuccessfulModal(state) {
+    // },
+
+    openSuccessfulModal(state, action) {
       state.successfulModal = true;
+      state.successfulMessage = action.payload;
     },
 
     closeSuccessModal(state) {
       state.successfulModal = false;
     },
 
-    setSuccessfulMessage(state, action) {
-      state.successfulMessage = action.payload;
-    },
+    // setSuccessfulMessage(state, action) {
+
+    // },
   },
 });
 

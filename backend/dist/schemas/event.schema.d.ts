@@ -23,7 +23,7 @@
 /// <reference types="mongoose/types/virtuals" />
 /// <reference types="mongoose" />
 /// <reference types="mongoose/types/inferschematype" />
-import { Venue } from './venue.schema';
+import { Venue } from "./venue.schema";
 export declare class Event {
     type: String;
     venue: Venue;
@@ -31,8 +31,8 @@ export declare class Event {
     date: Date;
     guests: Number;
     totalCost: Number;
-    foods: Record<string, any>;
-    equipments: Record<string, any>;
+    foods: Record<string, any>[];
+    equipments: Record<string, any>[];
     user: Record<string, any>;
 }
 export declare const EventSchema: import("mongoose").Schema<Event, import("mongoose").Model<Event, any, any, any, import("mongoose").Document<unknown, any, Event> & Event & {

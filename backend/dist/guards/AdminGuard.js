@@ -4,7 +4,7 @@ exports.AdminGuard = void 0;
 class AdminGuard {
     canActivate(context) {
         const request = context.switchToHttp().getRequest();
-        return request.role === 'admin';
+        return request.role === "admin";
     }
 }
 exports.AdminGuard = AdminGuard;

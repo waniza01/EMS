@@ -1,14 +1,14 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
-import { Equipment } from 'src/schemas/equipment.schema';
-import { CreateEquipmentDto } from './dtos/create-equipment.dto';
-import { UpdateEquipmentDto } from './dtos/update-equipment.dto';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
+import { Equipment } from "src/schemas/equipment.schema";
+import { CreateEquipmentDto } from "./dtos/create-equipment.dto";
+import { UpdateEquipmentDto } from "./dtos/update-equipment.dto";
 
 @Injectable()
 export class EquipmentService {
   constructor(
-    @InjectModel(Equipment.name) private equipModel: Model<Equipment>,
+    @InjectModel(Equipment.name) private equipModel: Model<Equipment>
   ) {}
 
   add(data: CreateEquipmentDto, file: Express.Multer.File) {
@@ -28,7 +28,7 @@ export class EquipmentService {
   async update(
     id: string,
     data: UpdateEquipmentDto,
-    file: Express.Multer.File,
+    file: Express.Multer.File
   ) {
     const image = {
       name: file?.originalname,
@@ -39,7 +39,9 @@ export class EquipmentService {
     if (image.name) {
       updateData = { ...updateData, image };
     }
-    return this.equipModel.updateOne({ _id: id }, updateData, { new: true });
+    return this.equipModel.findOneAndUpdate({ _id: id }, updateData, {
+      new: true,
+    });
   }
 
   getAll() {

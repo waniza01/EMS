@@ -1,9 +1,9 @@
-import { Injectable } from '@nestjs/common';
-import { CreateFoodDto } from './dtos/create-food.dto';
-import { InjectModel } from '@nestjs/mongoose';
-import { Food, FoodSchema } from 'src/schemas/food.schema';
-import { Model } from 'mongoose';
-import { UpdateFoodDto } from './dtos/update-food.dto';
+import { Injectable } from "@nestjs/common";
+import { CreateFoodDto } from "./dtos/create-food.dto";
+import { InjectModel } from "@nestjs/mongoose";
+import { Food, FoodSchema } from "src/schemas/food.schema";
+import { Model } from "mongoose";
+import { UpdateFoodDto } from "./dtos/update-food.dto";
 
 @Injectable()
 export class FoodService {
@@ -33,7 +33,9 @@ export class FoodService {
     if (image.name) {
       updateData = { ...updateData, image };
     }
-    return this.foodModel.updateOne({ _id: id }, updateData, { new: true });
+    return this.foodModel.findOneAndUpdate({ _id: id }, updateData, {
+      new: true,
+    });
   }
 
   getAll() {

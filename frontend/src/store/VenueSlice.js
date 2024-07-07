@@ -1,21 +1,21 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { removeItem, setItem } from "./commonMethods";
-import { VENUE_DATA } from "../data/venueData";
+// import { VENUE_DATA } from "../data/venueData";
 
-const initialState = { venues: VENUE_DATA, venue: {} };
+const initialState = { venues: [], venue: {} };
 const venueSlice = createSlice({
   name: "venue",
   initialState,
   reducers: {
     addVenue(state, action) {
       const existingItemIndex = state.venues.findIndex(
-        (venue) => venue.id === action.payload.id
+        (venue) => venue._id === action.payload._id
       );
 
       if (existingItemIndex === -1) {
-        const { name, place, cost, contact, image } = action.payload;
+        const { _id, name, place, cost, contact, image } = action.payload;
         const updateVenue = {
-          id: "" + Math.floor(Math.random() * 9999),
+          _id,
           name,
           place,
           cost,
@@ -35,6 +35,10 @@ const venueSlice = createSlice({
 
     setVenue(state, action) {
       state.venue = setItem(state.venues, action.payload);
+    },
+
+    setVenues(state, action) {
+      state.venues = action.payload;
     },
   },
 });

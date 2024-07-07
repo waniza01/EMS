@@ -1,10 +1,10 @@
-import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
-import { Venue } from 'src/schemas/venue.schema';
-import { CreateUserDto } from 'src/users/dtos/create-user-dto';
-import { UpdateVenueDto } from './dtos/update-venue.dto';
-import { CreateVenueDto } from './dtos/create-venue.dto';
+import { Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { Model } from "mongoose";
+import { Venue } from "src/schemas/venue.schema";
+import { CreateUserDto } from "src/users/dtos/create-user-dto";
+import { UpdateVenueDto } from "./dtos/update-venue.dto";
+import { CreateVenueDto } from "./dtos/create-venue.dto";
 
 @Injectable()
 export class VenueService {
@@ -34,7 +34,9 @@ export class VenueService {
     if (image.name) {
       updateData = { ...updateData, image };
     }
-    return this.venueModel.updateOne({ _id: id }, updateData, { new: true });
+    return this.venueModel.findOneAndUpdate({ _id: id }, updateData, {
+      new: true,
+    });
   }
 
   getAll() {

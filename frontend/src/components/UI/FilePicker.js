@@ -1,8 +1,18 @@
 import { useState } from "react";
 import noPhoto from "../../assets/noPhoto.jpg";
+import { imageURL } from "../../util/helperFunction";
 
-const FilePicker = ({ name, customStyles, title, file, error, onChange }) => {
-  const Image = file && file.name && URL.createObjectURL(file);
+const FilePicker = ({
+  name,
+  customStyles,
+  title,
+  file,
+  error,
+  onChange,
+  disabled,
+}) => {
+  const Image = imageURL(file);
+
   const [image, setImage] = useState(Image);
 
   const onImageChange = (event) => {
@@ -13,7 +23,9 @@ const FilePicker = ({ name, customStyles, title, file, error, onChange }) => {
   };
 
   return (
-    <div className="flex flex-col justify-start  w-[80%] h-64 ">
+    <div
+      className={`flex flex-col justify-start  w-[80%] h-64 ${customStyles?.size} ${customStyles?.rowSpan}`}
+    >
       <label
         className={`text-xl font-semibold pb-1 ${customStyles?.titleTextColor}`}
       >
@@ -26,12 +38,14 @@ const FilePicker = ({ name, customStyles, title, file, error, onChange }) => {
           className="w-full h-[90%] object-cover rounded-md"
         />
       </div>
-      <input
-        className={`md:p-1.5 sm:p-1  outline-none  md:border-2  md:border-slate-600 rounded-md   ${customStyles?.bgColor}`}
-        type="file"
-        onChange={onImageChange}
-        name={name}
-      />
+      {!disabled && (
+        <input
+          className={`md:p-1.5 sm:p-1  outline-none  md:border-2  md:border-slate-600 rounded-md   ${customStyles?.bgColor}`}
+          type="file"
+          onChange={onImageChange}
+          name={name}
+        />
+      )}
       {error && (
         <p className={`text-red-950 ${customStyles.errorTextColor}`}>{error}</p>
       )}

@@ -1,8 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { FOOD_DATA } from "../data/FoodData";
 import { addItem, removeItem, setItem } from "./commonMethods";
 
-const initialState = { items: FOOD_DATA, item: {} };
+const initialState = { items: [], item: {} };
 const foodSlice = createSlice({
   name: "food",
   initialState,
@@ -17,6 +16,10 @@ const foodSlice = createSlice({
 
     setFoodItem(state, action) {
       state.item = setItem(state.items, action.payload);
+    },
+
+    setFoods(state, action) {
+      state.items = action.payload;
     },
   },
 });

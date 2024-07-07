@@ -43,30 +43,12 @@ __decorate([
     __metadata("design:type", Number)
 ], Event.prototype, "totalCost", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({
-        type: [
-            (0, mongoose_1.raw)({
-                _id: { type: String },
-                name: { type: String },
-                cost: { type: Number },
-            }),
-        ],
-        required: true,
-    }),
-    __metadata("design:type", Object)
+    (0, mongoose_1.Prop)({ type: Array, required: true }),
+    __metadata("design:type", Array)
 ], Event.prototype, "foods", void 0);
 __decorate([
-    (0, mongoose_1.Prop)({
-        type: [
-            (0, mongoose_1.raw)({
-                _id: { type: String },
-                name: { type: String },
-                cost: { type: Number },
-            }),
-        ],
-        required: true,
-    }),
-    __metadata("design:type", Object)
+    (0, mongoose_1.Prop)({ type: Array, required: true }),
+    __metadata("design:type", Array)
 ], Event.prototype, "equipments", void 0);
 __decorate([
     (0, mongoose_1.Prop)({

@@ -16,13 +16,13 @@ exports.EventController = void 0;
 const common_1 = require("@nestjs/common");
 const AuthGuard_1 = require("../guards/AuthGuard");
 const event_service_1 = require("./event.service");
-const create_event_dto_1 = require("./dtos/create-event.dto");
+const no_files_interceptors_1 = require("../interceptors/no-files.interceptors");
 let EventController = class EventController {
     constructor(eventService) {
         this.eventService = eventService;
     }
-    add(body, request) {
-        return this.eventService.add(body, request.id);
+    add(request) {
+        return this.eventService.add(request.body, request.id);
     }
     getAll(request) {
         return this.eventService.getAll(request.id, request.role);
@@ -34,10 +34,10 @@ let EventController = class EventController {
 exports.EventController = EventController;
 __decorate([
     (0, common_1.Post)(),
-    __param(0, (0, common_1.Body)()),
-    __param(1, (0, common_1.Req)()),
+    (0, common_1.UseInterceptors)(no_files_interceptors_1.NoFilesInterceptor),
+    __param(0, (0, common_1.Req)()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [create_event_dto_1.CreateEventDto, Object]),
+    __metadata("design:paramtypes", [Object]),
     __metadata("design:returntype", void 0)
 ], EventController.prototype, "add", null);
 __decorate([
@@ -48,14 +48,14 @@ __decorate([
     __metadata("design:returntype", void 0)
 ], EventController.prototype, "getAll", null);
 __decorate([
-    (0, common_1.Get)('/:id'),
-    __param(0, (0, common_1.Param)('id')),
+    (0, common_1.Get)("/:id"),
+    __param(0, (0, common_1.Param)("id")),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], EventController.prototype, "getbyId", null);
 exports.EventController = EventController = __decorate([
-    (0, common_1.Controller)('event'),
+    (0, common_1.Controller)("event"),
     (0, common_1.UseGuards)(AuthGuard_1.AuthGuard),
     __metadata("design:paramtypes", [event_service_1.EventService])
 ], EventController);

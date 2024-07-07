@@ -79,7 +79,7 @@ const FoodEquipForm = ({ title, item, submitHandler }) => {
           titleTextColor: "text-red-200",
         }}
         customInputField={{ disabled: true }}
-        value={data?.id || ""}
+        value={data?._id || ""}
       />
 
       <Input

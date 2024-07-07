@@ -1,9 +1,13 @@
-import { IsNumber, IsOptional, IsString } from 'class-validator';
+import { IsNumber, IsOptional, IsString } from "class-validator";
 
 export class UpdateVenueDto {
   @IsString()
   @IsOptional()
   name: String;
+
+  @IsString()
+  @IsOptional()
+  place: String;
 
   @IsNumber()
   @IsOptional()
@@ -12,10 +16,6 @@ export class UpdateVenueDto {
   @IsNumber()
   @IsOptional()
   contact: Number;
-
-  @IsNumber()
-  @IsOptional()
-  place: String;
 
   image: { name: string; data: Buffer; contentType: string };
 }

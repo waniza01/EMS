@@ -1,5 +1,5 @@
-import { FoodEquipment } from 'src/GlobalTypes/Food_Equipment';
-import { Venue } from 'src/GlobalTypes/Venue';
+import { FoodEquipment } from "src/GlobalTypes/Food_Equipment";
+import { Venue } from "src/GlobalTypes/Venue";
 export declare class CreateEventDto {
     type: String;
     venue: Venue;

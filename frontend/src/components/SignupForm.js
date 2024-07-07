@@ -11,6 +11,7 @@ import {
   validateMobile,
 } from "../util/Validation";
 import { Link } from "react-router-dom";
+import { GENDER } from "../util/GlobalConstants";
 
 const SignupForm = ({ signUpHandler }) => {
   const [errors, setErrors] = useState({});
@@ -120,7 +121,7 @@ const SignupForm = ({ signUpHandler }) => {
 
           <Dropdown
             value={data.gender}
-            values={["male", "female", "others"]}
+            values={GENDER}
             title="Gender"
             onChange={(e) => ChangeHandler(e, "gender")}
             error={errors.gender}
